@@ -1,0 +1,22 @@
+[
+  {
+    "mechanism": "Curtailment (negative prices)",
+    "description": "When solar/wind push prices below zero, generators curtail output. This creates a floor on the suppression effect: the OLS coefficient (-\u20ac2.82/MWh per GW solar) is a lower bound on the true effect because curtailment is endogenous to price. Hours with curtailment are excluded from the regression, compressing the observed range.",
+    "implication_for_dcf": "Bear scenario capture ratio (0.60) already embeds curtailment risk. At +10 GW penetration, curtailment hours increase from ~2% to ~8-12% of solar hours (ENTSO-E 2024 estimate for Spain)."
+  },
+  {
+    "mechanism": "Thermal start-up constraints",
+    "description": "Gas and coal plants have minimum stable generation and start-up costs. They cannot ramp down instantaneously to accommodate solar. This creates a 'must-run' floor on prices during solar hours, partially offsetting the merit-order effect.",
+    "implication_for_dcf": "Provides a natural price floor (~\u20ac20-30/MWh) that limits the downside in the Bear scenario."
+  },
+  {
+    "mechanism": "Interconnection limits",
+    "description": "Spain-France interconnection is constrained (~3 GW). During solar peaks, Spain cannot export surplus to France, amplifying local price suppression. The Iberian Exception (2022-2023) temporarily decoupled Iberian prices from European gas prices, demonstrating the importance of market design.",
+    "implication_for_dcf": "Interconnection expansion (planned +8 GW by 2030) would raise capture prices by ~\u20ac3-5/MWh during solar hours (ACER 2024 estimate)."
+  },
+  {
+    "mechanism": "Non-linear cannibalisation at high penetration",
+    "description": "The capture ratio decline is non-linear: it accelerates as penetration increases. Spain's capture ratio fell from 101.9% (2019) to 67.3% (2024) as solar share grew from 8% to 16% of generation. The +10 GW simulation projects 42.7% at ~25% solar share \u2014 consistent with the non-linear trajectory observed in the data.",
+    "implication_for_dcf": "This is the key risk for merchant projects. PPA structures hedge this risk by locking in a fixed price for 10 years."
+  }
+]

@@ -1,0 +1,4 @@
+Variable,Coefficient,Std Error,t-stat,p-value,CI_lower,CI_upper,Significant
+solar_gwh,-5.6807,0.2177,-26.0954,0.0,-6.1073,-5.254,True
+wind_gwh,-6.3166,0.1005,-62.8572,0.0,-6.5136,-6.1196,True
+gas_price_eur_mwh,-2.5242,0.05,-50.4505,0.0,-2.6223,-2.4262,True

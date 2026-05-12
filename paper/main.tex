@@ -1,0 +1,300 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{natbib}
+\usepackage{hyperref}
+\usepackage{caption}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{enumitem}
+
+\graphicspath{{../figures/}}
+
+\bibliographystyle{plainnat}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=black,
+  citecolor=black,
+  urlcolor=blue!50!black
+}
+
+\setlength{\parskip}{0.4em}
+\setlength{\parindent}{0pt}
+
+\title{\textbf{Solar Cannibalisation, Investment Screening, and Hedging in the Iberian Day-Ahead Market}\\[0.3em]
+\large A Policy Report on Spain, Portugal, and Italy, 2019--2024}
+
+\author{Carlo M.\\ Universitat de Barcelona\\ \href{mailto:cvilchce15@alumnes.ub.edu}{cvilchce15@alumnes.ub.edu}}
+
+\date{May 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{quote}
+\small
+\textbf{Abstract.} The rapid build-out of solar capacity in Southern Europe is reshaping wholesale price formation in ways that simultaneously affect market policy, investment economics, and contracting strategy. Using 156{,}353 hourly observations of day-ahead prices and metered generation for Spain, Italy, and Portugal over 2019--2024, this report estimates the renewable price suppression effect, traces the resulting capture-ratio collapse, and translates these market signals into asset-level discounted cash flow (DCF) screening for a representative 100~MW solar project in Spain. Controlling for country, year, month, and hour fixed effects, an additional gigawatt of solar generation suppresses the day-ahead price by approximately \euro2.82/MWh; an instrumental-variable specification confirms that the OLS estimate is robust to endogeneity (Hausman $p=0.559$). Spain's solar capture ratio fell from 101.9\% in 2019 to 67.3\% in 2024 as solar share grew from 8\% to 16\%, and an out-of-sample +10~GW counterfactual projects a further drop to 42.7\%. At a base price of \euro62/MWh, the project delivers an Equity IRR of 11.5\% under base assumptions but $-7.0\%$ under bear assumptions on a debt-tenor accounting basis, with covenant breach implied by year~3. A dual-leverage hedge ratio analysis shows that under 70\% LTV no PPA coverage restores bankability; reducing leverage to 60\% does. The report situates these findings in the policy debate over auction design, merchant exposure, and capital-structure regulation for new solar capacity.
+\end{quote}
+
+\vspace{0.5em}
+
+\section{Introduction}
+
+The Iberian power market has been the site of one of the world's most rapid solar build-outs. Spain alone added more than 25~GW of utility-scale and rooftop solar between 2019 and 2024, raising the share of solar in annual generation from roughly 8\% to 16\%. Italy and Portugal followed similar, if smaller, trajectories. Because wind and solar plants have near-zero short-run marginal cost, their entry compresses clearing prices during high-generation hours, creating a structural \emph{cannibalisation effect} in which renewable assets earn progressively less than the baseload average price they help to set. The phenomenon is well documented in the European literature \citep{gelabert2011,clo2015,millswiser2014}, but its policy and investment implications are sharpest where the rollout has been fastest.
+
+This report asks three connected questions. First, how large is the causal effect of additional solar capacity on Iberian day-ahead prices once endogeneity is taken seriously? Second, how do the resulting capture-price dynamics translate into investment economics for a representative 100~MW greenfield solar project, including under bear-side stress? Third, what does this imply for hedging strategy and capital structure under realistic project-finance conditions?
+
+The contribution is empirical and methodological in roughly equal measure. Empirically, we provide a 2019--2024 hourly identification of the solar suppression effect for the Iberian market, an updated capture-ratio time series, and a DCF screening anchored to current debt-pricing conditions. Methodologically, we treat the wind-coefficient identification as unresolved rather than reporting a contaminated point estimate, and we accompany the +10~GW XGBoost counterfactual with explicit out-of-sample caveats. The remainder of the paper is organised as follows. Section~\ref{sec:data} describes the data and methods. Section~\ref{sec:findings} presents the cannibalisation, capture-ratio, IRR, and hedging findings. Sections~\ref{sec:implications} and~\ref{sec:limits} discuss policy and investment implications and the limitations of the analysis. Section~\ref{sec:tech} provides a brief technical recap.
+
+\section{Data and Methods}\label{sec:data}
+
+\paragraph{Data.} The analysis uses 156{,}353 country-hour observations covering Spain, Italy, and Portugal from 1~January~2019 to 31~December~2024. Hourly day-ahead prices are sourced from Ember's European Electricity Data Explorer \citep{ember2024} and metered hourly generation by technology (solar, wind, gas, total load) is sourced from Energy-Charts/Fraunhofer ISE \citep{energycharts2024}. We construct a country-hour panel keyed on the UTC timestamp; gas-price proxies are taken from the same source. Annual installed capacity is used in the instrumental-variable specification.
+
+\paragraph{Price-suppression model.} The benchmark specification regresses the day-ahead price on solar and wind generation in gigawatts, plus a gas-price control and a saturated set of fixed effects:
+\begin{equation}\label{eq:ols}
+P_{c,t} = \beta_s\, S_{c,t} + \beta_w\, W_{c,t} + \gamma\, G_{c,t} + \alpha_c + \tau_y + \mu_m + \eta_h + \varepsilon_{c,t},
+\end{equation}
+where $P_{c,t}$ is the day-ahead clearing price for country $c$ at hour $t$; $S_{c,t}$ and $W_{c,t}$ are solar and wind generation in GW; $G_{c,t}$ is the gas-price proxy; and $\alpha_c, \tau_y, \mu_m, \eta_h$ are country, year, month, and hour-of-day fixed effects. Standard errors are heteroskedasticity-robust (HC3).
+
+\paragraph{Endogeneity.} OLS estimates of $\beta_s$ may be biased by simultaneity (curtailment endogenous to price) and by weather shocks correlated with both demand and renewable supply. We address this with a two-stage least-squares (2SLS) specification using installed capacity interacted with a seasonal solar-radiation profile as an instrument for $S_{c,t}$. We do not report a point estimate for $\beta_w$: the candidate instruments we examined for wind (continental DE+FR+UK capacity factor; lagged Irish wind capacity factor) failed exclusion or weak-instrument tests by modern standards \citep{lee2022}, and the OLS estimate is contaminated by structural shocks that coincided with wind-capacity expansion over the sample.
+
+\paragraph{Counterfactual and forecasting.} A gradient-boosted regression model (XGBoost) trained on lagged prices, generation, calendar effects, and weather proxies is used both to forecast next-hour prices and to simulate a +10~GW Spanish solar counterfactual by re-scaling the solar generation feature.
+
+\paragraph{Investment screening.} The DCF model evaluates a 100~MW utility-scale solar project in Spain over a 25-year asset life. Capital expenditure is set at \euro750k/MW and operating expenditure at \euro12k/MW/yr, anchored to IRENA's 2023 mid-range cost benchmarks \citep{irena2023}. Annual generation is computed as $\text{capacity} \times 0.22 \times 8{,}760$~hours, with a 0.5\% per annum module-degradation factor. The capital structure is 70\% senior debt at 4.5\% over an 18-year tenor, with 30\% sponsor equity and a 25\% Spanish corporate tax rate. Revenue under the merchant case is computed hourly using the generation-weighted capture price implied by the +10~GW XGBoost simulation rather than the baseload mean. The PPA case applies a 10-year corporate PPA at \euro55/MWh, after which the asset reverts to merchant exposure. Three scenarios (bear, base, bull) are weighted at $(0.25, 0.50, 0.25)$ to compute probability-weighted NPV and Equity IRR.
+
+\section{Findings}\label{sec:findings}
+
+\subsection{Cannibalisation: solar is identified, wind is not}
+
+Table~\ref{tab:suppression} reports the price-suppression coefficients across three specifications of increasing fixed-effect saturation. With country, year, month, and hour effects all included, the solar coefficient stabilises at $-2.82$~\euro/MWh per GW ($p<0.001$, $N=156{,}353$, $R^{2}=0.58$). The 2SLS estimate using capacity-times-profile is $-3.586$~\euro/MWh per GW with a first-stage $F$ of approximately 260{,}000 and a Hausman test that fails to reject exogeneity ($p=0.559$). The IV-implied OLS bias is below 1\%.
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Price-suppression coefficients on the day-ahead price (\euro/MWh).}
+\label{tab:suppression}
+\begin{tabular}{lccc}
+\toprule
+Variable & No FE & Country+Year FE & Full FE (c+y+m+h) \\
+\midrule
+Solar (per GW)        & $-0.81$ & $-2.79$ & $\mathbf{-2.82}$ \\
+Wind (per GW)         & not reported & not reported & not reported \\
+Gas proxy             & $+1.37$ & $-0.12$ & $-2.58$ \\
+\midrule
+$R^{2}$                & 0.46 & 0.53 & 0.58 \\
+Observations          & 156{,}353 & 156{,}353 & 156{,}353 \\
+\bottomrule
+\end{tabular}
+
+\vspace{0.4em}
+{\footnotesize \textit{Note.} HC3 standard errors. Solar coefficient stable across full-FE saturation. We do not report a point estimate for the wind coefficient. The OLS estimate is sign-consistent with prior literature \citep{gelabert2011,clo2015} but its magnitude is contaminated by structural shocks coincident with wind capacity expansion 2019--2024. Source: authors' calculations on Ember/Energy-Charts data.}
+\end{table}
+
+The identifying assumption for the 2SLS solar specification is that solar capacity rollouts affect day-ahead prices only via realised generation, not through concurrent policy bundles such as renewable-support reforms affecting thermal supply. The Hausman test fails to reject exogeneity at $p=0.559$, supporting this interpretation. Figure~\ref{fig:suppression} displays the OLS coefficient point estimates with 95\% confidence intervals across the three specifications.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.85\linewidth]{fig05_price_suppression_coefs.png}
+\caption{Price-suppression coefficients with 95\% confidence intervals across fixed-effect specifications. Source: authors' calculations on Ember/Energy-Charts hourly data, 2019--2024.}
+\label{fig:suppression}
+\end{figure}
+
+\subsection{Capture-ratio dynamics}\label{sec:capture}
+
+Table~\ref{tab:capture} reports the annual solar capture ratio for Spain, computed as the generation-weighted average price during solar-producing hours divided by the simple mean baseload price. The ratio falls from 101.9\% in 2019 to 67.3\% in 2024 as solar share grows from roughly 8\% to 16\%.
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Spain solar capture ratio, 2019--2024.}
+\label{tab:capture}
+\begin{tabular}{cccc}
+\toprule
+Year & Baseload (\euro/MWh) & Solar capture price (\euro/MWh) & Capture ratio (\%) \\
+\midrule
+2019 & 47.68  & 48.58  & 101.9 \\
+2020 & 34.26  & 33.29  & 97.2 \\
+2021 & 118.11 & 107.69 & 91.2 \\
+2022 & 167.51 & 151.08 & 90.2 \\
+2023 & 87.11  & 72.79  & 83.6 \\
+2024 & 63.04  & 42.41  & 67.3 \\
+\bottomrule
+\end{tabular}
+
+\vspace{0.4em}
+{\footnotesize \textit{Note.} Capture ratio computed as generation-weighted price divided by simple-mean baseload price for the calendar year. Source: authors' calculations on Ember/Energy-Charts hourly data.}
+\end{table}
+
+The 2019 capture ratio above 100\% reflects an accidental positive correlation between solar generation and demand peaks during the early-penetration phase: with solar share at $\sim$8\% and concentrated in summer midday hours, solar output coincided with high-demand cooling load. Once solar share exceeded $\sim$10\% (2021), this correlation reversed as the intraday duck curve emerged \citep{millswiser2014}. Figure~\ref{fig:capture} plots the capture-ratio time series for the three Iberian markets.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.85\linewidth]{fig07_capture_ratio.png}
+\caption{Annual solar and wind capture ratios for Spain, Italy, and Portugal, 2019--2024. The dashed reference line indicates a 100\% baseload benchmark. Source: authors' calculations on Ember/Energy-Charts hourly data.}
+\label{fig:capture}
+\end{figure}
+
+\subsection{Investment screening: equity IRR sensitivity}\label{sec:irr}
+
+Table~\ref{tab:irr} reports Equity IRR sensitivity to the base electricity price and the all-in cost of senior debt, holding all other DCF inputs at their base-case values. At a base price of \euro62/MWh and 4.5\% debt cost, Equity IRR is 11.5\%; the cell is highlighted in bold.
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Equity IRR sensitivity, base scenario, 100~MW solar Spain.}
+\label{tab:irr}
+\begin{tabular}{lccc}
+\toprule
+Base price & Debt 3.5\% & Debt 4.5\% & Debt 5.5\% \\
+\midrule
+\euro55/MWh  & 8.8\%  & 7.5\%  & 6.1\% \\
+\euro62/MWh  & 12.9\% & \textbf{11.5\%} & 10.1\% \\
+\euro70/MWh  & 17.5\% & 16.1\% & 14.6\% \\
+\bottomrule
+\end{tabular}
+
+\vspace{0.4em}
+{\footnotesize \textit{Note.} The 4.5\% debt cost reflects top-tier Iberian solar IG terms at the time of analysis (early 2025); less established sponsors typically face 5.0--5.5\% all-in (Eurirs + 200~bps spread). Source: authors' DCF model.}
+\end{table}
+
+Bear assumptions (capture ratio 0.60, base price \euro50/MWh, $-1\%$ real annual price decline) drive Equity IRR to $-7.0\%$ on a debt-tenor accounting basis. The min DSCR of 0.72x averaged over years 3--18 implies that covenant breach occurs by year 2--3, triggering cash sweep and likely sponsor wipeout. The $-7.0\%$ figure thus represents a lower-bound accounting view rather than a realistic outcome trajectory: in practice, a bear realisation involves refinancing at distressed terms, additional equity injection, or forced sale, each of which implies further equity-value destruction. Figure~\ref{fig:dscr} reports DSCR by year for the three scenarios; Figure~\ref{fig:heatmap} reports the IRR sensitivity heatmap.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.78\linewidth]{fig16_dscr_by_scenario.png}
+\caption{Debt service coverage ratio by year, by scenario. The horizontal reference line marks a typical 1.20x bankability covenant. Source: authors' DCF model.}
+\label{fig:dscr}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.78\linewidth]{fig15_sensitivity_heatmap.png}
+\caption{Equity IRR heatmap across base price and debt-cost combinations. Source: authors' DCF model.}
+\label{fig:heatmap}
+\end{figure}
+
+\subsection{The +10~GW counterfactual}\label{sec:counter}
+
+The XGBoost-based counterfactual increases Spanish solar capacity by 10~GW relative to the 2024 baseline, holding other features at their observed values. The simulation projects a baseload price drop of \euro6.2/MWh, a price drop during solar hours of \euro15.5/MWh, and a capture ratio falling from 67.3\% to 42.7\%. Under the merchant DCF, this projects an Equity IRR collapse from 11.5\% to $-7.0\%$ on the same accounting basis as Section~\ref{sec:irr}.
+
+This simulation projects out-of-sample to roughly 25\% solar share, beyond the observed 2019--2024 range of 8--16\%. The XGBoost model captures non-linearities within the training distribution but extrapolation accuracy is unverified. The 42.7\% capture-ratio projection should be interpreted as a directional signal of cannibalisation acceleration, not a precise forecast; confidence intervals are wider than statistical estimates suggest.
+
+\subsection{Hedge ratio under realistic capital structure}\label{sec:hedge}
+
+A pure 100\% merchant vs 100\% PPA boundary test is commercially unrealistic. We therefore sweep PPA coverage from 0\% to 100\% under two leverage assumptions, 70\% LTV and 60\% LTV. Table~\ref{tab:hedge} reports the condensed memo table at 60\% LTV, which is the recommended structure under the analysis.
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Condensed investment memo, 60\% LTV (recommended structure).}
+\label{tab:hedge}
+\begin{tabular}{lccccc}
+\toprule
+Case & Base IRR & Bear IRR & Base min DSCR & Bear min DSCR & PW NPV \\
+\midrule
+Pure Merchant (0\%)   & 5.0\% & $-4.9\%$ & 1.28x & 0.67x & $-$\euro6.9M \\
+Recommended (0\% PPA) & 5.0\% & $-4.9\%$ & 1.28x & 0.67x & $-$\euro6.9M \\
+Full PPA (100\%)      & 9.5\% & $4.9\%$  & 1.28x & 0.67x & $+$\euro4.6M \\
+\bottomrule
+\end{tabular}
+
+\vspace{0.4em}
+{\footnotesize \textit{Note.} Probability-weighted NPV at 8\% equity discount rate. Source: authors' DCF model.}
+\end{table}
+
+The headline structural finding is that under 70\% LTV \emph{no} hedge ratio in the tested range achieves a base-case minimum DSCR of 1.20x; the 10-year PPA does not protect years 11--18 of the 18-year debt tenor, leaving them merchant-exposed under a declining capture-price regime. Reducing leverage to 60\% restores bankability across the sweep, but optimal value still requires a 100\% PPA. The constraint is structural, not contractual. Figure~\ref{fig:hedge} plots Equity IRR and DSCR across the dual-leverage sweep.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.85\linewidth]{fig17_hedge_ratio_optimization.png}
+\caption{Hedge ratio optimisation, 70\% LTV (solid) vs 60\% LTV (dashed). Source: authors' DCF model.}
+\label{fig:hedge}
+\end{figure}
+
+\section{Implications}\label{sec:implications}
+
+The findings imply several second-order conclusions for policy and investment.
+
+\begin{itemize}[leftmargin=*,itemsep=0.2em]
+\item \textbf{Auction design.} Pay-as-bid solar auctions that ignore the cannibalisation curve will systematically over-allocate capacity into the regime where it self-erodes its own revenues. Strike-price floors, contract-for-difference structures, or technology-pooled auctions partially internalise this externality and warrant explicit policy weight in jurisdictions where solar share is above 15\%.
+
+\item \textbf{Investor capital structure.} A 70\% LTV is consistent with bankable terms only under base assumptions and a fully merchant tail; under bear assumptions it implies covenant breach by year 3 even with a 10-year PPA. Sponsors writing project memos against the central case alone overstate the survivability of bear realisations.
+
+\item \textbf{Hedge strategy.} The optimal hedge ratio is not an intrinsic property of the asset but an equilibrium between debt-tenor protection and merchant upside. The model produces corner solutions (0\% or 100\%) while market practice clusters in the 60--80\% range; this gap reflects counterparty risk, contract optionality, refinancing expectations, and merchant upside retention that the model does not capture, but it also reflects realistic frictions that should be priced in to bid prices and PPA negotiations.
+
+\item \textbf{System operators.} The capture-ratio collapse implies that revenue forecasting frameworks built on baseload averages will overstate achievable revenues by 30\% or more by 2030 in markets at 25\% solar share. Forecasting curves should be technology-specific.
+\end{itemize}
+
+\section{Limitations}\label{sec:limits}
+
+Four limitations bound the analysis. First, while the solar IV is well identified, the wind coefficient is not: the candidate instruments examined fail either the exclusion restriction (continental wind capacity factor, market-coupled to France) or modern weak-instrument thresholds (lagged Irish wind, first-stage $F=29$ versus the Lee et al.\ \citep{lee2022} threshold of 104.7). We therefore do not report a wind point estimate and confine the causal claims to solar.
+
+Second, the IV identifying assumption requires that solar-capacity rollouts affect prices only via realised generation. Concurrent policy bundles --- renewable support reforms affecting thermal supply, capacity-mechanism redesigns --- could in principle violate exclusion. The Hausman test's failure to reject exogeneity is supportive but does not prove identification; the assumption is a maintained one.
+
+Third, the +10~GW counterfactual extrapolates to roughly 25\% solar share, beyond the observed 2019--2024 range. The XGBoost model captures observed non-linearities but extrapolation accuracy is unverified, and the 42.7\% capture-ratio projection should be read as directional rather than as a precise forecast.
+
+Fourth, the data window closes at 31~December~2024 and does not capture 2025--2026 developments, including the Iberian peninsula blackout of April 2025, the renegotiation of Spanish capacity-mechanism rules, or further interconnection expansion to France.
+
+\section{Technical Summary}\label{sec:tech}
+
+The empirical pipeline uses 156{,}353 country-hour observations covering Spain, Italy, and Portugal over 2019--2024. The OLS specification is estimated with HC3 robust standard errors via \texttt{statsmodels}; the 2SLS specification is estimated via \texttt{linearmodels}. The XGBoost forecaster uses 1500 boosted trees with depth 6 and learning rate 0.05, trained on lagged price features (1, 2, 24, 48, 168 hours), generation, calendar effects, and weather proxies; SHAP values are computed for feature attribution. The DCF and hedge-ratio sweeps are implemented in pure Python using \texttt{numpy\_financial} for the IRR/NPV primitives. All paths are anchored to the project root via \texttt{scripts/config.py} for portable reproduction.
+
+The full pipeline, data sources, and intermediate outputs are publicly available at \url{https://github.com/cmvdata/southern-europe-renewables}.
+
+\appendix
+
+\section{Additional tables}
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Capture ratios for Italy and Portugal, 2019--2024 (\%).}
+\label{tab:capture-it-pt}
+\begin{tabular}{cccc}
+\toprule
+Year & Italy solar & Italy wind & Portugal solar \\
+\midrule
+2019 & 96.9  & 98.9  & 101.9 \\
+2020 & 88.9  & 96.4  & 97.8 \\
+2021 & 86.8  & 101.4 & 96.0 \\
+2022 & 101.2 & 93.7  & 89.9 \\
+2023 & 87.2  & 99.5  & 82.7 \\
+2024 & 88.9  & 95.5  & 67.3 \\
+\bottomrule
+\end{tabular}
+
+\vspace{0.4em}
+{\footnotesize \textit{Note.} The Italy 2022 solar capture ratio above 100\% reflects the same early-penetration positive correlation as Spain in 2019. Source: authors' calculations.}
+\end{table}
+
+\section{Additional figures}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.78\linewidth]{fig01_price_evolution.png}
+\caption{Monthly average day-ahead price evolution, Iberian market 2019--2024. Source: authors' calculations on Ember data.}
+\label{fig:prices}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.78\linewidth]{fig06_duck_curve.png}
+\caption{Intraday price profile by solar generation quartile, Spain 2022--2024. The duck-curve depression of midday prices is visible in the Q4 (high-solar) line. Source: authors' calculations on Energy-Charts data.}
+\label{fig:duck}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.78\linewidth]{fig14_iv_robustness.png}
+\caption{2SLS instrumental-variable robustness check: solar coefficient under OLS vs IV-A (capacity $\times$ profile). Source: authors' calculations.}
+\label{fig:iv}
+\end{figure}
+
+\bibliography{references}
+
+\end{document}

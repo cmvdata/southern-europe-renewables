@@ -1,0 +1,16 @@
+Feature,Mean |SHAP|
+cos_month,0.06518945
+price_lag_48h,0.07101533
+wind_lag_24h,0.07715156
+sin_month,0.08486876
+is_weekend,0.102252215
+price_roll_7d,0.11606672
+price_lag_168h,0.12697297
+gas_price_eur_mwh,0.1629071
+price_lag_24h,0.21970353
+load_mwh,0.2531995
+solar_lag_24h,0.29987678
+price_roll_24h,0.45859212
+sin_hour,0.6049357
+cos_hour,0.6117718
+price_lag_1h,5.8797326

@@ -1,0 +1,84 @@
+# Southern Europe Electricity Market Intelligence
+# Configuration file
+
+project:
+  name: "Southern Europe Electricity Market Intelligence"
+  version: "1.0.0"
+  description: >
+    Applied energy market analytics project estimating the renewable price
+    suppression effect in Spain, Portugal, and Italy (2019-2024), with
+    day-ahead price forecasting and investment screening for renewable assets.
+
+# Data paths
+data:
+  raw_dir: "data/local_cache"
+  ember_hourly_dir: "data/local_cache/ember_hourly"
+  opsd_file: "data/local_cache/opsd_generation_60min.csv"
+  duckdb_path: "data/market_intelligence.duckdb"
+
+# Countries of interest
+countries:
+  - name: "Spain"
+    iso2: "ES"
+    iso3: "ESP"
+    ember_file: "Spain.csv"
+    opsd_prefix: "ES"
+  - name: "Portugal"
+    iso2: "PT"
+    iso3: "PRT"
+    ember_file: "Portugal.csv"
+    opsd_prefix: "PT"
+  - name: "Italy"
+    iso2: "IT"
+    iso3: "ITA"
+    ember_file: "Italy.csv"
+    opsd_prefix: "IT"  # Note: Italy has multiple bidding zones in OPSD
+
+# Analysis period
+analysis:
+  start_date: "2019-01-01"
+  end_date: "2024-12-31"
+
+# BigQuery-equivalent dataset names (DuckDB schemas)
+bigquery:
+  raw_dataset: "raw_market_data"
+  analytics_dataset: "analytics_market_data"
+
+# Module 2: Price Suppression OLS specification
+price_suppression:
+  dependent_var: "price_da_eur_mwh"
+  renewable_vars:
+    - "solar_gen_mwh"
+    - "wind_gen_mwh"
+  controls:
+    - "load_mwh"
+    - "gas_price_eur_mwh"
+  fixed_effects:
+    - "country"
+    - "hour"
+    - "month"
+
+# Module 3: Forecasting
+forecasting:
+  target: "price_da_eur_mwh"
+  test_size: 0.2
+  cv_folds: 5
+  price_lags: [1, 2, 24, 48, 168]  # hours
+
+# Module 4: Investment Screening
+investment:
+  capex_solar_eur_kw: 600        # EUR/kW installed
+  capex_wind_eur_kw: 1200        # EUR/kW installed
+  opex_solar_eur_kw_yr: 12       # EUR/kW/year
+  opex_wind_eur_kw_yr: 25        # EUR/kW/year
+  project_lifetime_years: 25
+  discount_rate: 0.07             # 7% WACC
+  project_size_mw: 100           # MW reference project
+  capacity_factor_solar: 0.22    # Southern Europe average
+  capacity_factor_wind: 0.30     # Onshore average
+  ppa_discount_to_market: 0.85   # PPA typically 85% of market price
+
+# Output paths
+output:
+  figures_dir: "figures"
+  output_dir: "output"

@@ -1,0 +1,2 @@
+model,train_period,test_period,n_train,n_test,mae_eur_mwh,rmse_eur_mwh,r2,n_features
+XGBoost,2019-2022,2023-2024,103219,52630,15.78,21.59,0.782,17

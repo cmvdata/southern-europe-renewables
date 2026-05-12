@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python -c \"import sys; sys.path.insert\\(0, 'scripts'\\); from config import DB_PATH, FIG_DIR, OUT_DIR, RAW_DIR, PARQUET_DIR, PROJECT_ROOT, RAW_WEATHER_DIR; print\\('DB_PATH:', DB_PATH\\); print\\('FIG_DIR:', FIG_DIR\\); print\\('PROJECT_ROOT:', PROJECT_ROOT\\)\")",
+      "Bash(git add *)",
+      "Bash(where pdflatex *)",
+      "Bash(where bibtex *)",
+      "PowerShell(Test-Path *)",
+      "Bash(grep -oE '\\\\\\\\citep?\\\\{[a-z0-9,_ ]+\\\\}' paper/main.tex)",
+      "Bash(grep -oE '@[a-z]+\\\\{[a-z0-9]+,' paper/references.bib)",
+      "Bash(awk '{c+=gsub\\(/\\\\{/,\"{\"\\); d+=gsub\\(/\\\\}/,\"}\"\\)} END{print \"open:\",c,\"close:\",d}' paper/main.tex)",
+      "Bash(python scripts/06_hedge_ratio_optimization.py)",
+      "Bash(pip install *)",
+      "PowerShell($env:PYTHONIOENCODING=\"utf-8\"; python scripts/06_hedge_ratio_optimization.py 2>&1 | Select-Object -Last 30)",
+      "Bash(python -c \"from PIL import Image; im = Image.open\\('figures/fig17_hedge_ratio_optimization.png'\\); print\\('Size:', im.size\\); print\\('Top-left pixel \\(10,10\\):', im.getpixel\\(\\(10,10\\)\\)\\); print\\('Center pixel:', im.getpixel\\(\\(im.size[0]//2, im.size[1]//2\\)\\)\\); print\\('Bottom-right \\(-20,-20\\):', im.getpixel\\(\\(im.size[0]-20, im.size[1]-20\\)\\)\\)\")"
+    ]
+  }
+}

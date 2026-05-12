@@ -1,0 +1,4 @@
+Model,RMSE,MAE,MAPE (%)
+Naive (lag-24h),6.44,4.8,13.7
+Ridge Regression,2.66,1.99,5.5
+XGBoost,2.07,1.48,4.1

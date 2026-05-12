@@ -1,0 +1,4 @@
+country_iso,n_months,avg_price,avg_solar_twh,avg_wind_twh,avg_renewable_share_pct
+ES,72,85.16,2.64,4.77,36.75
+IT,72,125.86,2.31,1.74,16.07
+PT,72,85.54,0.29,1.09,32.95

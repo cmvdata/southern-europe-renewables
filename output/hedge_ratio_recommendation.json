@@ -1,0 +1,16 @@
+{
+  "recommended_hedge_ratio": 0.0,
+  "recommended_ltv": "60%",
+  "pw_equity_npv_eur_m": -6.9,
+  "pw_equity_irr_pct": 4.8,
+  "base_min_dscr_x": 1.28,
+  "bear_equity_irr_pct": -4.9,
+  "corner_solution_flag": true,
+  "validation_flags": [
+    "[70% LTV] No hedge ratio achieves bankable DSCR \u2265 1.2x in Base scenario.",
+    "[60% LTV] Project bankable across full range; Optimum A defaults to 0%.",
+    "[60% LTV] Optimum B is a corner solution at 100%.",
+    "[60% LTV] Optimum C is a corner solution at 100%."
+  ],
+  "note_70pct_ltv": "No bankable hedge ratio under 70% LTV; constraint is structural (PPA tenor < debt tenor)."
+}

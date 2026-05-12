@@ -1,0 +1,4 @@
+country_iso,n_hours,avg_price,std_price,min_price,max_price,pct_negative,pct_spike,avg_solar_gwh,avg_wind_gwh
+ES,52585,85.152,66.44,-2.0,700.0,0.017,0.071,0.718,2.587
+IT,52585,126.013,109.392,0.0,870.0,0.0,0.173,1.018,0.525
+PT,52585,85.525,66.233,-2.0,651.0,0.015,0.071,0.123,0.652

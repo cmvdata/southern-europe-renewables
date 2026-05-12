@@ -1,0 +1,18 @@
+feature,mean_abs_shap
+Hour (sin),0.2440872
+Portugal,0.24935518
+Hour of Day,0.34049043
+Month (cos),0.50795037
+Hour (cos),0.68680817
+Italy,0.7113556
+Month,0.8998388
+Month (sin),0.96255565
+Spain,1.6749974
+Year,2.6666803
+Gas Price Proxy (EUR/MWh),3.0065293
+Day of Week,3.1148434
+Solar Generation (GW),3.1740482
+Electricity Load (GW),6.079961
+Wind Generation (GW),6.321371
+Price Lag 168h (1 week),9.393568
+Price Lag 24h,23.20832

@@ -1,0 +1,6 @@
+model,variable,coef,se,f_stat,hausman_p,instrument
+OLS (cmh FE),Solar (GW),-3.552,0.067,—,—,—
+OLS (cmh FE),Wind (GW),-4.211,0.059,—,—,—
+2SLS (IV-A),Solar (GW),-3.586,0.063,"260,051",0.5591,Capacity × Seasonal Profile
+2SLS (IV-B Ireland),Wind (GW),-113.165,4.697,29,0.0000,"Ireland Wind CF, 24h lag"
+2SLS (IV-B Cont.),Wind (GW),-55.729,—,"1,207",—,Continental CF DE+FR+UK (excluded — fails exclusion)
