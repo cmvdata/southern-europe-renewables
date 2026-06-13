@@ -1,0 +1,315 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{natbib}
+\usepackage{hyperref}
+\usepackage{caption}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{eurosym}
+
+\graphicspath{{../figures/}}
+
+\bibliographystyle{plainnat}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=black,
+  citecolor=black,
+  urlcolor=blue!50!black
+}
+
+\setlength{\parskip}{0.4em}
+\setlength{\parindent}{0pt}
+
+\title{\textbf{No Firm Capacity, Three Markets}\\[0.3em]
+\large Spot Exposure, PPA Hedging, and Capacity Revenue in the Bankability of Iberian Solar, 2019--2024}
+
+\author{Carlo Vilches\\ Universitat de Barcelona\\ \href{mailto:cvilchce15@alumnes.ub.edu}{cvilchce15@alumnes.ub.edu}}
+
+\date{June 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{quote}
+\small
+\textbf{Abstract.} The Iberian solar build-out has structurally altered day-ahead price formation: Spain's solar capture ratio fell from 101.9\% in 2019 to 67.3\% in 2024, and a $+10$~GW counterfactual points it directionally into the low-40s\% range. This paper asks a hedging question that the two-dimensional toolkit of spot exposure and corporate PPAs cannot answer. Because a renewable asset accredits no full firm capacity, what combination of spot exposure, PPA contracting, and capacity revenue sustains its bankability? Using 156{,}353 country-hour observations (Spain, Italy, Portugal, 2019--2024), we identify the hourly price-suppression effect at $-2.82$~\euro/MWh per additional GW of solar off a saturated fixed-effects panel, and translate it into discounted-cash-flow (DCF) screening for a representative 100~MW Spanish project. The first result is that the problem has no solution inside the energy market: under 70\% leverage, \emph{no} PPA coverage restores the debt-service covenant, because the mismatch between the 10-year contract and the 18-year debt leaves the merchant tail exposed precisely when the capture regime is most adverse --- even at full PPA coverage the tail bottoms at a 1.10x DSCR against a 1.20x covenant. We then close the loop by quantifying a third, price-decoupled revenue stream and feeding it back into the DCF. Using the Effective Load Carrying Capability (ELCC) of seven peninsular technologies computed on hourly ENTSO-E data --- modest for standalone solar ($\approx 0.13$, justified by Spain's bimodal adequacy peak) and higher for storage --- we find that standalone solar restores the covenant only if the capacity auction clears near \euro45{,}000/MW/yr, the upper-middle of the observed European band and above where Spain's first auction is likely to clear: closure is real but contingent. We also show that the intuitive ``storage closes it for almost nothing'' is an artefact of crediting a battery's firmness without paying for the battery; once the storage CAPEX and arbitrage are carried through at the same leverage and the battery's firm capacity is computed (not borrowed), the cost-complete hybrid break-even \emph{rises} to about \euro72{,}500/MW/yr, and the storage case rests on revenue outside our data (ancillary services, firm-block PPA premia) rather than on a cheaper capacity tail. The stabilising role of the third stream is thus real but conditional --- on auction pricing and on calibration: four design shortcuts --- aggregated hydro, imported benchmarks, a history contaminated by the 2022--2023 Iberian Exception, and price-based activation --- would destroy the investment signal before the first auction clears.
+\end{quote}
+
+\vspace{0.4em}
+
+\textbf{Keywords:} solar capture ratio, price suppression, PPA, capacity mechanism, ELCC, project finance, MIBEL.
+
+\section{Introduction}\label{sec:intro}
+
+For more than a decade, the merit-order literature has documented that near-zero-marginal-cost generation compresses clearing prices in high-output hours \citep{gelabert2011,clo2015,millswiser2014}. In the Iberian market, where Spain added more than 25~GW of solar between 2019 and 2024, the phenomenon has graduated from econometric curiosity to the dominant source of financial risk for new projects: the asset systematically earns less than the average price it helps to set, and the gap widens with every gigawatt installed.
+
+The standard responses to this profile risk are posed \emph{inside} the energy market: optimise spot exposure or hedge it with a corporate power purchase agreement (PPA). This paper argues that the two-dimensional framing is structurally insufficient, and that the authorisation of Spain's capacity mechanism (RD~932/2024; European Commission decision SA.112483, May 2026) introduces a third dimension that asset valuation must incorporate explicitly. The contribution is integrative. We connect the evidence on price suppression and its translation into financial screening (Section~\ref{sec:hedging}) with the quantification of physically accreditable firm capacity by technology (Section~\ref{sec:firm}), and we derive the calibration conditions under which capacity revenue does --- or does not --- perform its stabilising function (Section~\ref{sec:calibration}).
+
+The argument reduces to an asymmetry. In the day-ahead market, solar suffers a \emph{rising marginal financial devaluation} precisely in its production hours. In the adequacy plane, by contrast, it retains a non-trivial physical firm value, because the peninsular stress profile is bimodal and its summer peak coincides with solar radiation. A remuneration design that ignores the first half of this asymmetry overstates project bankability; one that ignores the second half unjustly penalises solar's missing money and distorts the investment signal toward flexibility. Reading both halves together reframes the developer's problem as one of \emph{three} revenue sources --- spot, PPA, and capacity --- rather than two.
+
+\section{Data and Methods}\label{sec:data}
+
+The analysis rests on two empirical pipelines built on the same hourly substrate.
+
+\paragraph{Price-suppression panel.} The first pipeline estimates the price-suppression effect on a panel of 156{,}353 country-hour observations for Spain, Italy, and Portugal (1~January~2019 to 31~December~2024). Day-ahead prices are from Ember's European Electricity Data Explorer \citep{ember2024}; metered hourly generation by technology is from Energy-Charts/Fraunhofer ISE \citep{energycharts2024}. The benchmark specification regresses the day-ahead price on solar and wind generation (GW), a gas-price control, and a saturated set of fixed effects:
+\begin{equation}\label{eq:ols}
+P_{c,t} = \beta_s\, S_{c,t} + \beta_w\, W_{c,t} + \gamma\, G_{c,t} + \alpha_c + \tau_y + \mu_m + \eta_h + \varepsilon_{c,t},
+\end{equation}
+with country, year, month, and hour-of-day effects and HC3 robust standard errors. A two-stage least-squares (2SLS) specification instruments solar generation with installed capacity interacted with a seasonal radiation profile; a Hausman test confirms the OLS estimate is not materially biased by endogeneity ($p=0.559$). The same pipeline maps capture dynamics into a DCF for a representative 100~MW Spanish solar project (CAPEX \euro750k/MW, senior debt at 4.5\% over 18 years, a 10-year PPA at \euro55/MWh), with PPA-coverage sweeps under two leverage structures (70\% and 60\% LTV) anchored to IRENA's 2023 cost benchmarks \citep{irena2023}.
+
+\paragraph{Adequacy (ELCC proxy) pipeline.} The second pipeline computes an availability-at-peak proxy for the Effective Load Carrying Capability \citep{garver1966} of seven peninsular technologies on hourly ENTSO-E data (BZN$|$ES, 2019--2024, 99.94\% coverage). We define it as each technology's mean capacity factor over the $N$ hours of highest net demand, consistent with the screening-curve logic of the ENTSO-E resource-adequacy framework \citep{entsoe2023}. We are explicit that this is a \emph{proxy}, not the full probabilistic ELCC: it does not solve a loss-of-load-expectation (LOLE) model and holds the firm capacity that preserves a target reliability level, and it is sensitive to the choice of $N$ (we report robustness across $N\in\{100,200,500\}$). Two caveats matter for the contracting argument. First, the level of every coefficient shifts with $N$, so we use the proxy for technology \emph{rankings} and orders of magnitude rather than for a precise auction-ready number. Second, for storage the proxy is duration-dependent: the pumped value of $\approx$0.64 assumes the stress event fits within the storable energy, and would be lower if scarcity extends beyond it --- a genuine over-statement risk that an energy-limited reliability model would correct. Hydro is disaggregated into reservoir, run-of-river, and pumped storage; market regimes are segmented to isolate the bias introduced by the Iberian Exception; and the stress hours are cross-checked against the economic-stress hours of the MIBEL Congestion Monitor.
+
+\paragraph{Out-of-sample reading.} The $+10$~GW projection takes solar share to $\sim$25\%, well beyond the observed 8--16\% range, and the underlying response is non-linear at high penetration: zero- and negative-price hours, storage entry, and curtailment all bend the capture curve in ways a within-sample model cannot pin down. We therefore report this projection as a band --- a capture ratio in the low-40s\% and a solar-hour price reduction on the order of \euro12--18/MWh --- and treat it throughout as a directional signal of cannibalisation acceleration, not a point forecast. The model's central estimates (42.7\%; \euro15.5/MWh) are retained only as the midpoints of that band.
+
+\section{The Limit of Two-Dimensional Hedging}\label{sec:hedging}
+
+\subsection{Price suppression and the collapse of the capture ratio}\label{sec:suppression}
+
+With fixed effects fully saturated, each additional GW of solar generation depresses the day-ahead price by \euro2.82/MWh ($p<0.001$; Table~\ref{tab:suppression}). The effect concentrates in the central hours of the day --- the duck-curve depression is visible in the high-solar quartile --- so the cost falls disproportionately on the solar fleet itself. We treat this coefficient, identified off the saturated fixed-effects panel, as the load-bearing causal estimate; it is sign- and magnitude-consistent with the established merit-order literature \citep{gelabert2011,clo2015,millswiser2014}.
+
+The 2SLS specification is a robustness check, and we read it with deliberate caution rather than as the source of identification. Instrumenting solar generation with installed capacity interacted with a seasonal radiation profile is close to mechanical --- generation is approximately capacity times a radiation factor --- so the first-stage $F$ near 260{,}000 reflects that near-identity, not strong exogenous variation, and should not be read as evidence of exclusion. The exclusion restriction is in fact the weak point: seasonal radiation is correlated with summer cooling demand and hence with price through a channel that does not pass through solar generation, so the instrument is plausibly endogenous in the same direction as the regressor. The Hausman test ($p=0.559$) says only that OLS and 2SLS coincide; if the instrument is invalid, that coincidence is not reassurance. We therefore rest the causal claim on the fixed-effects coefficient and the prior literature, and present the IV merely as showing that a mechanically related instrument does not overturn the sign or order of magnitude. We do not report a wind point estimate: the candidate wind instruments fail either exclusion (continental capacity factor, coupled to France) or modern weak-instrument thresholds \citep{lee2022}, so the causal claims are confined to solar.
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Price-suppression coefficients on the day-ahead price (\euro/MWh).}
+\label{tab:suppression}
+\begin{tabular}{lccc}
+\toprule
+Variable & No FE & Country+Year FE & Full FE (c+y+m+h) \\
+\midrule
+Solar (per GW)        & $-0.81$ & $-2.79$ & $\mathbf{-2.82}$ \\
+Wind (per GW)         & not reported & not reported & not reported \\
+Gas proxy             & $+1.37$ & $-0.12$ & $-2.58$ \\
+\midrule
+$R^{2}$                & 0.46 & 0.53 & 0.58 \\
+Observations          & 156{,}353 & 156{,}353 & 156{,}353 \\
+\bottomrule
+\end{tabular}
+
+\vspace{0.4em}
+{\footnotesize \textit{Note.} HC3 standard errors. The solar coefficient is stable across full-FE saturation. The OLS estimate is sign-consistent with prior literature \citep{gelabert2011,clo2015}; the wind magnitude is contaminated by structural shocks coincident with wind-capacity expansion 2019--2024. Source: authors' calculations on Ember/Energy-Charts data.}
+\end{table}
+
+The descriptive counterpart is the capture series (Table~\ref{tab:capture}): 101.9\% in 2019 --- when, at $\sim$8\% share, solar output still coincided positively with the demand peak --- falling through 91.2\% (2021) and 83.6\% (2023) to 67.3\% (2024). This trend should be read as motivation, not as causal evidence: the sample spans violently different price regimes --- the COVID demand collapse (2020 baseload \euro34/MWh), the gas crisis (2022, \euro168/MWh), and the Iberian Exception (2022--2023) --- and the year-on-year capture decline conflates rising solar share with the gas-price cycle that moves the baseload denominator. The clean causal statement is the fixed-effects coefficient of Table~\ref{tab:suppression}, not the raw capture trajectory; we use the latter only to show the magnitude an investor actually experiences. Figures~\ref{fig:suppression} and~\ref{fig:capture} display the coefficient estimates and the capture series.
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Spain solar capture ratio, 2019--2024.}
+\label{tab:capture}
+\begin{tabular}{cccc}
+\toprule
+Year & Baseload (\euro/MWh) & Solar capture price (\euro/MWh) & Capture ratio (\%) \\
+\midrule
+2019 & 47.68  & 48.58  & 101.9 \\
+2020 & 34.26  & 33.29  & 97.2 \\
+2021 & 118.11 & 107.69 & 91.2 \\
+2022 & 167.51 & 151.08 & 90.2 \\
+2023 & 87.11  & 72.79  & 83.6 \\
+2024 & 63.04  & 42.41  & 67.3 \\
+\bottomrule
+\end{tabular}
+
+\vspace{0.4em}
+{\footnotesize \textit{Note.} Capture ratio is the generation-weighted solar price divided by the simple-mean baseload price for the year. Source: authors' calculations on Ember/Energy-Charts hourly data.}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.82\linewidth]{fig05_price_suppression_coefs.png}
+\caption{Price-suppression coefficients with 95\% confidence intervals across fixed-effect specifications. Source: authors' calculations on Ember/Energy-Charts hourly data, 2019--2024.}
+\label{fig:suppression}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.82\linewidth]{fig07_capture_ratio.png}
+\caption{Annual solar and wind capture ratios for Spain, Italy, and Portugal, 2019--2024. The dashed line marks the 100\% baseload benchmark. Source: authors' calculations on Ember/Energy-Charts hourly data.}
+\label{fig:capture}
+\end{figure}
+
+\subsection{Pure spot exposure: the stress case, not a strategy}\label{sec:spot}
+
+Under central assumptions (base price \euro62/MWh, debt at 4.5\%), the representative project delivers an Equity IRR of 11.5\% (Table~\ref{tab:irr}). Under bear assumptions (base price \euro50/MWh, capture 0.60, $-1\%$ real annual price decline), the IRR falls to $-7.0\%$ on a debt-tenor accounting basis, with a minimum DSCR of 0.72x and covenant breach by year~2--3 (Figure~\ref{fig:dscr}). That figure is a contable lower bound: in practice, a bear realisation forces distressed refinancing, additional equity, or a forced sale, each adding value destruction. Pure spot exposure is therefore not a strategy but the stress case against which any hedge is measured.
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Equity IRR sensitivity, base scenario, 100~MW solar Spain.}
+\label{tab:irr}
+\begin{tabular}{lccc}
+\toprule
+Base price & Debt 3.5\% & Debt 4.5\% & Debt 5.5\% \\
+\midrule
+\euro55/MWh  & 8.8\%  & 7.5\%  & 6.1\% \\
+\euro62/MWh  & 12.9\% & \textbf{11.5\%} & 10.1\% \\
+\euro70/MWh  & 17.5\% & 16.1\% & 14.6\% \\
+\bottomrule
+\end{tabular}
+
+\vspace{0.4em}
+{\footnotesize \textit{Note.} The 4.5\% debt cost reflects top-tier Iberian solar investment-grade terms in early 2025; less established sponsors face 5.0--5.5\% all-in. Source: authors' DCF model.}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.76\linewidth]{fig16_dscr_by_scenario.png}
+\caption{Debt-service coverage ratio by year, by scenario. The horizontal line marks a typical 1.20x bankability covenant. Source: authors' DCF model.}
+\label{fig:dscr}
+\end{figure}
+
+\subsection{PPA: necessary, but insufficient by construction}\label{sec:ppa}
+
+A corporate PPA restores the cash flows of the first decade, but the coverage sweep reveals the central finding of the model: under 70\% LTV, \emph{no} PPA coverage in the 0--100\% range reaches the base-case minimum DSCR of 1.20x. A 10-year contract does not protect years 11--18 of the debt tenor, which fall to the merchant tranche exactly when the capture regime is most adverse. Reducing leverage to 60\% restores bankability across the sweep --- though the optimum still requires full PPA coverage (Table~\ref{tab:hedge}, Figure~\ref{fig:hedge}).
+
+The finding is structural \emph{conditional on a 10-year PPA tenor}, which is the modal liquid product in the Iberian corporate market. We are precise about the scope of the claim: a longer contract --- a 12--15-year PPA, which does exist --- is itself a contractual fix to the mismatch, and would extend protection deeper into the debt tenor. The point is that such tenors are scarce, more expensive, and concentrated among the strongest off-takers, so within the contracting menu actually available to most developers the residual is structural: at the standard product, no redesign of \emph{coverage} resolves a \emph{tenor} mismatch. What resolves it is a longer (and costlier) PPA, a thinner capital structure, or a revenue source that reaches into the merchant tail --- which is the question Section~\ref{sec:firm} takes up.
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Condensed investment memo, 60\% LTV (recommended structure).}
+\label{tab:hedge}
+\begin{tabular}{lccccc}
+\toprule
+Case & Base IRR & Bear IRR & Base min DSCR & Bear min DSCR & PW NPV \\
+\midrule
+Pure Merchant (0\%)   & 5.0\% & $-4.9\%$ & 1.28x & 0.67x & $-$\euro6.9M \\
+Full PPA (100\%)      & 9.5\% & $4.9\%$  & 1.28x & 0.67x & $+$\euro4.6M \\
+\bottomrule
+\end{tabular}
+
+\vspace{0.4em}
+{\footnotesize \textit{Note.} Probability-weighted NPV at an 8\% equity discount rate, scenario weights $(0.25, 0.50, 0.25)$. Source: authors' DCF model.}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.82\linewidth]{fig17_hedge_ratio_optimization.png}
+\caption{Hedge-ratio optimisation, 70\% LTV (solid) vs 60\% LTV (dashed). Under 70\% LTV no coverage reaches the 1.20x covenant. Source: authors' DCF model.}
+\label{fig:hedge}
+\end{figure}
+
+It is this tail that defines the gap the energy market cannot close. The question becomes whether there exists a revenue stream decoupled from the hourly price, with a horizon comparable to the debt, that an asset without guaranteed dispatch can nonetheless access.
+
+\section{The Third Source: Accreditable Firm Capacity}\label{sec:firm}
+
+\subsection{What the capacity mechanism pays}\label{sec:whatpays}
+
+The mechanism authorised on 29~May~2026 --- \euro9bn over ten years --- remunerates, through competitive auctions, each MW available during scarcity events \citep{ecsa2026,rd932}. The operative sentence is the definition of ELCC itself: the derating factor determines how many firm MW each installed MW accredits before the auction and, multiplied by the clearing price, fixes the project's capacity revenue \citep{batlle2008,cramton2013,joskow2008}. For the renewable asset, the mechanism's ten-year horizon is precisely the one the PPA does not cover: a regulated income, indexed to physical adequacy rather than to daily financial volatility, that stabilises the credit profile through the merchant tail. This is the third revenue source --- and it is available to an asset that accredits \emph{no} full firm capacity, because the derating factor monetises partial, probabilistic availability rather than guaranteed dispatch.
+
+\subsection{Solar adequacy value is not importable}\label{sec:notimport}
+
+Northern-European benchmarks assign solar a derating of 1--3\% \citep{ngeso2024,eirgrid2023,pse2023}, consistent with systems whose stress is winter and nocturnal. The peninsular profile differs: the distribution of highest-net-demand hours is bimodal, with a winter evening peak (18--20h, January/December) and a massive summer peak (12--17h, July/August) driven by cooling. Roughly half of the critical adequacy hours have solar resource available, and the resulting solar ELCC is $\approx 0.13$ --- between 4 and 13 times the British, Irish, and Polish values (Table~\ref{tab:elcc}). Importing foreign parameters uncritically would penalise solar's missing money by about 80\% (from 0.13 to $\sim$0.03), a de facto discrimination incompatible with the non-discrimination criterion of the state-aid decision itself.
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Accreditable firm capacity (ELCC) by technology, peninsular system 2019--2024, and solar benchmark comparison.}
+\label{tab:elcc}
+\begin{tabular}{lc@{\hskip 2.5em}lc}
+\toprule
+Technology (Spain) & ELCC & Solar PV benchmark & ELCC \\
+\midrule
+Nuclear                 & 0.92 & Spain (bimodal peak)        & \textbf{0.13} \\
+Hydro --- reservoir     & 0.73 & UK (National Grid ESO 2024) & 0.03 \\
+Hydro --- pumped storage & 0.64 & Ireland (EirGrid 2023)      & 0.01 \\
+Run-of-river            & 0.14 & Poland (PSE 2023)           & 0.02 \\
+Solar PV                & 0.13 &                             &      \\
+Aggregate ``hydro'' (shortcut) & 0.22 &                       &      \\
+\bottomrule
+\end{tabular}
+
+\vspace{0.4em}
+{\footnotesize \textit{Note.} Values are an availability-at-peak \emph{proxy} for ELCC: the technology's mean capacity factor over the $N$ highest-net-demand hours, not a LOLE-preserving reliability ELCC. Levels are $N$-dependent and the pumped-storage figure is duration-dependent (see Section~\ref{sec:data}); the proxy supports rankings and orders of magnitude. The aggregate ``hydro'' value (0.22) is the shortcut that masks the spread between reservoir, pumped, and run-of-river. The wind coefficient is omitted for lack of a valid instrument. Source: authors' calculations on ENTSO-E hourly data; benchmarks from cited regulators.}
+\end{table}
+
+This closes the asymmetry of Section~\ref{sec:intro}: the same asset that loses marginal financial value in the day-ahead market retains physical firm value at the summer peak. The domestic derating of $\approx$0.13 is the quantification of that value, and its recognition is the channel through which the mechanism returns to the asset part of the missing money that price suppression erodes.
+
+\subsection{Hybridisation: from marginal income to a lever across all three sources}\label{sec:hybrid}
+
+For standalone solar, a derating of 0.13 implies a complementary but bounded capacity income. Co-location with storage changes the physical picture: reservoir and pumped storage stand at 0.73 and 0.64 --- close to nuclear (0.92) --- and even a co-located battery, though energy-limited against the long summer window (Section~\ref{sec:closeloop}), adds firm MW an asset brings to the auction. A solar-plus-storage hybrid also reconfigures the other two sources: in the spot market it arbitrages, charging in the hours of maximum suppression and discharging into the evening peak; and in the PPA it can replace the discounted pay-as-produced profile with firm blocks at a premium over baseload indices. The negative marginal ELCC of every technology ($-0.0082$ per additional GW of solar; $-0.1453$ for pumped storage on a small installed base) reinforces that adequacy value is scarce and dilutes with saturation, so the premium accrues to whoever supplies firmness where the system needs it.
+
+It is tempting to conclude that storage therefore closes the bankability gap cheaply, but that requires costing the battery, not just crediting its firmness. We resist the shortcut of applying pumped storage's 0.64 to a solar nameplate, and defer the financial verdict to Section~\ref{sec:closeloop}, where the battery's CAPEX, OPEX, and arbitrage are all carried through the DCF. The result there is less flattering than the firm-MW count alone suggests.
+
+\subsection{Closing the loop: does capacity revenue restore the covenant?}\label{sec:closeloop}
+
+The preceding subsections establish that the merchant tail fails and that the mechanism pays for firmness an asset without guaranteed dispatch can still accredit. Whether the third source actually closes the gap is, however, a quantitative question, and we answer it by injecting capacity revenue directly into the DCF rather than asserting that ``three sources resolve it.'' We take the structure where the energy market fails most cleanly --- 70\% LTV, \emph{full} 100\% PPA coverage, Base scenario --- so that any residual shortfall is the tenor mismatch and not under-hedging. In that configuration the merchant tail (years 11--18) bottoms at a minimum DSCR of 1.10x, declining monotonically from 1.21x in year~11 to 1.10x in year~18 as the PPA rolls off and degradation accumulates; the covenant misses by roughly 0.10x.
+
+We then add an annual capacity revenue of (firm MW $\times$ clearing price), taxed at the corporate rate, across the debt tenor. The clearing price is \emph{not} asserted --- no Spanish auction has cleared --- so we sweep it and report the break-even price that restores the 1.20x covenant. We benchmark against the observed European range of roughly \euro30{,}000--75{,}000/MW/yr (GB T-4, Italy, Ireland, Poland), and flag that Spain's first auction is likelier to clear in the \emph{lower} half of that band, given ample thermal and hydro capacity, a generous reliability standard, and an open technology design --- so a break-even in the upper half is at the optimistic edge of what the asset can count on. Table~\ref{tab:closeloop} and Figure~\ref{fig:closeloop} report the result for three configurations, and the contrast between them is itself the lesson.
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Break-even capacity price restoring the merchant-tail covenant (DSCR $\ge 1.20$x, years 11--18). 100~MW solar, 70\% LTV, 100\% PPA, Base scenario.}
+\label{tab:closeloop}
+\begin{tabular}{lccc}
+\toprule
+Configuration & Firm MW & Break-even price & vs.\ EU band \\
+ & & (\euro/MW/yr) & \\
+\midrule
+No capacity revenue (PPA only) & --- & tail fails at 1.10x & --- \\
+Standalone solar (firm = 0.13$\times$100) & 13 & 45{,}000 & upper-middle \\
+\textit{Hybrid, capacity-channel only (battery free)} & \textit{64} & \textit{10{,}000} & \textit{artefact} \\
+Hybrid, cost-complete (battery paid, arb \euro40/MWh) & 49.0 & 72{,}500 & above band \\
+\quad --- at arbitrage \euro30 / \euro50 per MWh & 49.0 & 82{,}500 / 62{,}500 & \\
+\bottomrule
+\end{tabular}
+
+\vspace{0.4em}
+{\footnotesize \textit{Note.} Break-even is the lowest clearing price restoring 1.20x minimum DSCR in years 11--18; revenue taxed at 25\%. The \emph{capacity-channel-only} row (italic) is an illustrative artefact: it credits 64 firm MW by borrowing pumped storage's 0.64 derating and pays nothing for the battery --- shown only to mark how far that optimism sits from a cost-complete number. The cost-complete hybrid adds a 50~MW/200~MWh (4h) battery (CAPEX \euro48M at \euro240/kWh, IRENA 2023 / BNEF 2024 mid-range \citep{irena2023,bnef2024}; OPEX \euro0.5M/yr) and books arbitrage revenue net of round-trip efficiency and degradation ($\times 0.83$). Its firm capacity is \emph{computed}, not borrowed: solar 0.13$\times$100 plus a battery credit of 0.72 --- itself derived from the 4-hour battery being energy-limited against the $\sim$5-hour summer adequacy window (200~MWh/5h $=$ 40~MW firm, $\times$0.90 availability) --- for 49~MW total. It \emph{excludes} ancillary/balancing revenue and any firm-block PPA premium, both upside. Source: authors' DCF model (\texttt{scripts/07}).}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.84\linewidth]{fig18_capacity_dscr_recovery.png}
+\caption{Merchant-tail minimum DSCR (years 11--18) against the capacity clearing price. Paying for the battery moves the hybrid from the dotted artefact (\euro10k, battery free) to the solid blue cost-complete line (\euro72.5k, above standalone solar's \euro45k). Darker shading marks the likely Spanish clearing zone (lower half of the EU band). Source: authors' DCF model.}
+\label{fig:closeloop}
+\end{figure}
+
+Two results follow, and the second corrects a tempting error. First, for \emph{standalone} solar, 13 firm MW restore the covenant if the auction clears around \euro45{,}000/MW/yr --- inside the European band, but in its upper-middle. Capacity revenue therefore closes the gap, yet not automatically: it depends on the auction clearing well, and since Spain's auction is likelier to clear in the lower half of the band, a low-price outcome would leave the tail short. Closure is real but contingent.
+
+Second --- and this is where the naive intuition fails --- hybridisation does \emph{not} lower the capacity break-even once the battery is honestly costed. Crediting the hybrid with pumped storage's 0.64 derating and omitting the battery's CAPEX produces a seductive \euro10{,}000/MW/yr figure, but that number borrows the wrong technology's firmness and pays nothing for the asset that supplies it. A cost-complete hybrid --- solar plus a sized 50~MW/200~MWh battery, financed at the same 70\% leverage --- carries roughly \euro2.8M/yr of additional debt service. We hold the battery to the same discipline as every other firm-capacity number in this paper: rather than assume a benchmark credit, we compute it from the binding stress window. A 4-hour battery is energy-limited against the $\sim$5-hour summer adequacy peak (it empties before the window closes), so its sustained firm power is 200~MWh/5h $=$ 40~MW, not its 50~MW rating; after a 0.90 availability derate its credit is 0.72, giving the hybrid 49 firm MW, not 55 or 64. Its arbitrage, likewise, is netted for round-trip efficiency and degradation. With these corrections the honest break-even rises to \euro72{,}500/MW/yr at a \euro40/MWh spread (\euro62.5k--82.5k as the spread ranges \euro50 down to \euro30), \emph{above} standalone solar's \euro45k and, at low spreads, above the European band entirely.
+
+That \euro72{,}500 is, moreover, a floor from the firmness side: a longer summer window or a shorter-duration battery would lower the credit further and push it higher still. The only thing that pulls it down is revenue this paper's data cannot measure --- ancillary/balancing services, today the dominant income for Spanish grid-scale storage, and a firm-block PPA premium. The storage case is therefore not that it cheapens the capacity tail; it is that storage adds a fourth, price-decoupled stream (arbitrage) and converts pay-as-produced output into firm PPA blocks, realised through revenue outside our scope and, plausibly, lower leverage on the storage. We report standalone solar's contingent closure as the financial result the present data support, and treat the hybrid as a diversification strategy whose full valuation needs a dedicated storage-revenue model. The qualitative claim that storage strengthens the renewable revenue stack survives; the specific claim that it closes the capacity tail for almost nothing does not.
+
+\section{Calibration Conditions: Four Design Risks}\label{sec:calibration}
+
+The stabilising function of Section~\ref{sec:firm} depends on derating factors that reflect real physical firmness. The audit identifies four shortcuts that would compromise it.
+
+\begin{itemize}[leftmargin=*,itemsep=0.25em]
+\item \textbf{Aggregated hydro.} Calibrating on the aggregate ``hydro $=0.22$'' under-remunerates reservoir (0.73) and pumped storage (0.64) by a factor of $\sim$3x and over-remunerates run-of-river (0.14), generating adverse selection: the technology that cannot guarantee power at the stress hour collects the firmness premium, while the storage that delivers it is underpaid. The finding is robust across five hydro-allocation scenarios (reservoir $\in[0.64,0.85]$; pumped $\in[0.51,0.86]$).
+
+\item \textbf{Imported benchmarks.} The effect on solar is quantified in Section~\ref{sec:notimport}: importing 1--3\% deratings would penalise the peninsular missing money by $\sim$80\%.
+
+\item \textbf{Contaminated history.} The Iberian Exception (2022--2023) artificially altered the merit order of combined-cycle gas, inflating its ELCC by $+0.072$ ($+19\%$). Calibrating gas on the raw history would buy fictitious firmness --- a regulatory artefact of an incentive that no longer exists --- and pay the inflated premium to specific operators that the authorisation decision requires avoiding.
+
+\item \textbf{Price-based activation.} The overlap between the alert hours of the MIBEL Congestion Monitor and the highest-net-demand hours is marginal (Jaccard $\le 0.10$ at all thresholds): economic stress --- congestion on the French interconnector, gas spikes --- is not a proxy for internal physical insufficiency. Non-delivery penalties must be indexed to physical adequacy stress, as the separate design of RD~932/2024 provides; activating them by price would reward and penalise the wrong event, inflating offer premiums and consumer cost.
+\end{itemize}
+
+\section{Conclusions}\label{sec:conclusions}
+
+Three conclusions follow from the integrated analysis.
+
+\emph{First, for the developer and its credit committee:} valuing an Iberian renewable asset in 2026 is a three-dimensional problem, and solving it with two --- spot and PPA --- produces biased assessments of survival under adverse scenarios. The merchant tail fails even at full PPA coverage (1.10x against a 1.20x covenant), and capacity revenue closes that gap for standalone solar contingently, requiring an auction price near \euro45{,}000/MW/yr --- in the upper-middle of the European band and above where Spain's first auction is likely to clear. Storage does not cheapen this: once the battery is financed at the same leverage, its firm credit computed from the binding summer window (0.72, energy-limited), and its arbitrage netted, the cost-complete hybrid break-even is \emph{higher} ($\sim$\euro72{,}500/MW/yr), because battery debt service outweighs the extra firm-MW. The financeable structure therefore combines leverage $\le 60\%$, high PPA coverage in the first decade, and explicit incorporation of capacity revenue in the merchant tail. Storage remains attractive --- it diversifies the tail with a fourth, price-decoupled stream --- but its case rests on revenue beyond this paper's scope (ancillary services, firm-block PPA premia), not on a cheaper capacity break-even.
+
+\emph{Second, for the regulator:} the capacity mechanism will perform its function --- and respect the three criteria of the European authorisation: not to raise consumer cost, not to confer undue advantage, not to obstruct cross-border flows --- only if its first auction is calibrated on domestic hourly data, with hydro disaggregated by production-unit code, a solar derating consistent with the bimodal peak ($\approx$0.13), a gas history cleansed of 2022--2023, and penalties indexed to physical stress.
+
+\emph{Third, conceptually:} price suppression and firmness are not contradictory phenomena but two faces of the same transition. The energy market correctly signals that the midday solar MWh is worth ever less; the capacity market must signal, with the same empirical precision, that the solar MW available at the summer peak is worth more than northern-European benchmarks suggest. If both signals are calibrated well, the system directs investment toward what it needs --- flexibility and storage --- without strangling the renewable deployment that sustains it.
+
+\section*{Limitations}\label{sec:limits}
+
+Four limitations bound the analysis. First, identification rests on the fixed-effects panel rather than the IV: the capacity-times-radiation instrument is close to mechanical and its exclusion is threatened by the radiation--cooling-demand--price channel, so we present 2SLS only as a sign-and-magnitude check, not as proof of exogeneity. Second, the adequacy coefficients are an availability-at-peak proxy for ELCC, sensitive to the number of stress hours $N$ and, for storage, to event duration; they support technology rankings and the calibration argument but are not auction-ready reliability values. Third, the $+10$~GW counterfactual extrapolates beyond the observed range of solar share into a non-linear regime and is reported as a band, not a point. Fourth, the data window closes on 31~December~2024 --- capturing neither the April~2025 Iberian blackout nor subsequent regulatory developments, with only 2024 available post-Exception --- and the internal split of hydro capacity is assumed from public REE statistics, with sensitivity confirming qualitative but not fine numerical robustness (production-unit ESIOS data would be required). The wind coefficient is not reported for lack of valid instruments; causal claims are confined to solar.
+
+Finally, the cost-complete hybrid is deliberately partial, and its \euro72{,}500/MW/yr break-even is bounded from two sides. It is a \emph{floor} with respect to the firmness assumptions: the battery credit is computed from the binding summer window, and a longer window or shorter-duration battery only lowers the credit and raises the break-even. It is an \emph{upper bound} with respect to omitted revenue: our data measure neither ancillary/balancing services --- currently the dominant income for Spanish grid-scale storage --- nor any firm-block PPA premium, both of which would pull the break-even down. The number is thus the honest break-even \emph{conditional on arbitrage being the only storage revenue}; a proper storage valuation (revenue stacking, dispatch optimisation, degradation, and storage-specific leverage) is left to dedicated work. Our claim is the narrow one the data support: storage does not cheapen the \emph{capacity} tail once costed, even though it strengthens the overall revenue stack.
+
+\bibliography{references}
+
+\end{document}
